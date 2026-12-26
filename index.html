@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PET PARADISE — Uy hayvonlari va mahsulotlar premium do‘koni</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- LOADING SCREEN -->
+  <div id="loader" class="loader-overlay">
+    <div class="loader-content">
+      <div class="loader-paw"><i class="fa-solid fa-paw"></i></div>
+      <h2>PET PARADISE</h2>
+      <p>Yangi yil -30% aksiyasi yuklanmoqda...</p>
+    </div>
+  </div>
+
+  <!-- SNOWFALL CONTAINER -->
+  <div id="snow-container" aria-hidden="true"></div>
+
+  <!-- NEW YEAR TOP BANNER -->
+  <div class="promo-topbar">
+    <div class="container promo-topbar-inner">
+      <span><i class="fa-solid fa-snowflake"></i> <strong>YANGI YIL AKSIYASI:</strong> Barcha hayvonlar va mahsulotlarga <b>-30% CHEGIRMA</b>! <i class="fa-solid fa-gift"></i></span>
+      <div class="promo-actions">
+        <button id="toggleSnowBtn" class="mini-btn" title="Qor yog'ishini yoqish/o'chirish">
+          <i class="fa-regular fa-snowflake"></i> Qor: ON
+        </button>
+        <a href="#promotions" class="promo-link">Aksiyalarni ko‘rish <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="#home" class="logo">
+        <span class="logo-icon"><i class="fa-solid fa-paw"></i></span>
+        <div class="logo-text">
+          <span class="logo-title">PET PARADISE</span>
+          <span class="logo-sub">PREMIUM PET BOUTIQUE</span>
+        </div>
+      </a>
+
+      <nav class="nav" id="mainNav">
+        <a href="#home" class="nav-link active">Bosh sahifa</a>
+        <a href="#pets" class="nav-link">Hayvonlar</a>
+        <a href="#products" class="nav-link">Mahsulotlar</a>
+        <a href="#promotions" class="nav-link">Aksiyalar</a>
+        <a href="#delivery" class="nav-link">Yetkazib berish</a>
+        <a href="#about" class="nav-link">Biz haqimizda</a>
+        <a href="#contact" class="nav-link">Aloqa</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="openSearchBtn" title="Qidiruv" aria-label="Qidiruv">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+        <button class="icon-btn" id="openWishlistBtn" title="Sevimlilar" aria-label="Sevimlilar">
+          <i class="fa-regular fa-heart"></i>
+          <span class="badge-count" id="wishlistCount">0</span>
+        </button>
+        <button class="icon-btn" id="openCartBtn" title="Savatcha" aria-label="Savatcha">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="badge-count" id="cartCount">0</span>
+        </button>
+        <button class="icon-btn" id="themeToggle" title="Tun / Kun rejimi" aria-label="Tun / Kun rejimi">
+          <i class="fa-solid fa-moon" id="themeIcon"></i>
+        </button>
+        <button class="btn btn-outline btn-sm hide-sm" id="openAuthBtn">
+          <i class="fa-regular fa-user"></i> Kirish
+        </button>
+        <button class="icon-btn admin-trigger" id="openAdminBtn" title="Admin Panel (Demo)">
+          <i class="fa-solid fa-shield-halved"></i>
+        </button>
+        <button class="icon-btn hamburger" id="hamburgerBtn" aria-label="Menyu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- LIVE SEARCH BAR DRAWER -->
+  <div id="searchDrawer" class="search-drawer">
+    <div class="container search-drawer-inner">
+      <div class="search-input-wrap">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="globalSearchInput" placeholder="Hayvon zoti, mahsulot nomi yoki brend (masalan: Royal Canin, Husky, Britan mushugi)..." />
+        <button id="closeSearchBtn" class="icon-btn"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="searchResults" class="search-results"></div>
+    </div>
+  </div>
+
+  <!-- HERO SECTION -->
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-decor decor-tree"><i class="fa-solid fa-tree"></i></div>
+      <div class="hero-decor decor-gift"><i class="fa-solid fa-gifts"></i></div>
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="hero-badge">
+            <i class="fa-solid fa-star"></i> Yangi yil 2027 • -30% barcha toifalarda
+          </div>
+          <h1>Uy hayvoningiz uchun <span>eng yaxshisi!</span></h1>
+          <p>
+            Uy hayvonlari, ularni parvarishlash va kerakli mahsulotlar uchun namuna katalog. Hayvon yoki mahsulot haqidagi batafsil ma’lumotni kartani ochib ko‘ring.
+          </p>
+          <div class="hero-cta">
+            <a href="#products" class="btn btn-primary btn-lg">
+              <i class="fa-solid fa-bag-shopping"></i> Xarid qilish
+            </a>
+            <a href="#pets" class="btn btn-gold btn-lg">
+              <i class="fa-solid fa-paw"></i> Hayvonlarni ko‘rish
+            </a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <strong>91</strong>
+              <span>Hayvon namunasi</span>
+            </div>
+            <div class="stat-item">
+              <strong>100</strong>
+              <span>Mahsulot namunasi</span>
+            </div>
+            <div class="stat-item">
+              <strong>-30%</strong>
+              <span>Yangi yil chegirmasi</span>
+            </div>
+            <div class="stat-item">
+              <strong>Demo</strong>
+              <span>Namuna katalog</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual reveal">
+          <div class="hero-img-card main-img">
+            <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=900&q=80" alt="Golden Retriever it" data-fallback="dog" />
+            <div class="floating-glass-card top-card">
+              <i class="fa-solid fa-shield-dog"></i>
+              <div>
+                <strong>100% Sog‘lom</strong>
+                <small>Pasport va emlashlar</small>
+              </div>
+            </div>
+          </div>
+          <div class="hero-img-card sub-img">
+            <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=700&q=80" alt="Chiroyli mushuk" data-fallback="cat" />
+            <div class="floating-glass-card bottom-card">
+              <i class="fa-solid fa-tags"></i>
+              <div>
+                <strong>-30% Chegirma</strong>
+                <small>Yangi yil aksiyasi</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW YEAR PROMOTIONS BANNER -->
+    <section id="promotions" class="section promo-section">
+      <div class="container">
+        <div class="newyear-banner reveal">
+          <div class="ny-left">
+            <span class="ny-pill"><i class="fa-solid fa-sleigh"></i> Qorbobo sovg‘asi</span>
+            <h2>Yangi yilga atalgan katta <span>-30% aksiya!</span></h2>
+            <p>Saytdagi barcha itlar, mushuklar, qushlar, baliqlar va 100+ mahsulotlar avtomatik ravishda <strong>30% chegirma</strong> bilan hisoblanadi. (Formula: <code>yangi narx = eski narx × 0.70</code>)</p>
+            <div class="countdown" id="nyCountdown">
+              <div class="cd-box"><span id="cdDays">05</span><small>Kun</small></div>
+              <div class="cd-box"><span id="cdHours">08</span><small>Soat</small></div>
+              <div class="cd-box"><span id="cdMins">20</span><small>Daqiqa</small></div>
+              <div class="cd-box"><span id="cdSecs">45</span><small>Soniya</small></div>
+            </div>
+          </div>
+          <div class="ny-right">
+            <div class="ny-discount-circle">
+              <span>-30%</span>
+              <small>BARCHASIGA</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WELFARE NOTICE -->
+    <section class="section-tight">
+      <div class="container">
+        <div class="welfare-banner reveal">
+          <i class="fa-solid fa-heart-pulse"></i>
+          <div>
+            <strong>Namuna katalog haqida:</strong>
+            Bu sahifadagi hayvonlar, narxlar, mavjudlik, yosh/jins va reytinglar demo ma’lumotlaridir. Haqiqiy xariddan oldin sog‘liq holati, hujjatlar, narx va mavjudlikni sotuvchi hamda veterinar bilan alohida tasdiqlang.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PETS CATALOG -->
+    <section id="pets" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow"><i class="fa-solid fa-paw"></i> Sertifikatlangan katalog</span>
+            <h2>Uy hayvonlari sotuv bo‘limi</h2>
+            <p class="muted">10 ta kategoriya bo‘yicha 91 ta namuna yozuv. Har bir kartani ochib zot va rasm manbasini ko‘ring.</p>
+          </div>
+          <div class="sort-controls">
+            <select id="petSortSelect" class="select-input">
+              <option value="popular">Saralash: Eng mashhur</option>
+              <option value="price_asc">Eng arzon</option>
+              <option value="price_desc">Eng qimmat</option>
+              <option value="available">Faqat mavjudlar</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="category-tabs" id="petCategoryTabs"></div>
+        <div class="cards-grid" id="petsGrid"></div>
+        <div class="load-more-wrap">
+          <button class="btn btn-outline" id="toggleAllPetsBtn">Barcha hayvonlarni ko‘rsatish</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS CATALOG -->
+    <section id="products" class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow"><i class="fa-solid fa-box-open"></i> 100 ta namuna tovar</span>
+            <h2>Hayvonlar uchun mahsulotlar</h2>
+            <p class="muted">Ozuqa, parvarish va aksessuarlar namunalari. Rasm mahsulot turiga mos; aynan sotiladigan qadoq yoki modelni anglatmaydi.</p>
+          </div>
+          <div class="sort-controls">
+            <input type="text" id="productFilterInput" class="text-input" placeholder="Mahsulot yoki brend qidirish..." />
+            <select id="productSortSelect" class="select-input">
+              <option value="popular">Eng mashhur</option>
+              <option value="price_asc">Eng arzon</option>
+              <option value="price_desc">Eng qimmat</option>
+              <option value="rating">Reyting bo‘yicha</option>
+              <option value="new">Yangi mahsulotlar</option>
+              <option value="discount">Chegirmadagilar</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="category-tabs" id="productCategoryTabs"></div>
+        <div class="cards-grid" id="productsGrid"></div>
+        <div class="load-more-wrap">
+          <button class="btn btn-primary" id="loadMoreProductsBtn">Yana mahsulotlarni yuklash</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- DELIVERY SERVICE -->
+    <section id="delivery" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow"><i class="fa-solid fa-truck-fast"></i> Tez va xavfsiz</span>
+            <h2>Yetkazib berish xizmati</h2>
+          </div>
+        </div>
+
+        <div class="delivery-grid">
+          <div class="delivery-info-card reveal">
+            <h3><i class="fa-solid fa-location-dot"></i> Hududlar va tariflar</h3>
+            <ul class="check-list">
+              <li><i class="fa-solid fa-check"></i> <strong>Toshkent bo‘ylab:</strong> 2–4 soat ichida — <b>25 000 so‘m</b> (500 000 so‘mdan oshsa bepul).</li>
+              <li><i class="fa-solid fa-check"></i> <strong>O‘zbekiston bo‘ylab:</strong> 24–48 soat ichida — <b>45 000 so‘m</b>.</li>
+              <li><i class="fa-solid fa-shield-cat"></i> <strong>Hayvonlarni tashish:</strong> Maxsus iqlim-nazoratli, shamollatiladigan, stresssiz transport vositalarida veterinar ko‘rsatmasi asosida yetkaziladi.</li>
+            </ul>
+            <div class="track-order-box">
+              <h4><i class="fa-solid fa-magnifying-glass-location"></i> Buyurtma holatini kuzatish</h4>
+              <div class="track-input-row">
+                <input type="text" id="trackOrderId" class="text-input" placeholder="Masalan: PP-1001" />
+                <button class="btn btn-gold" id="trackOrderBtn">Tekshirish</button>
+              </div>
+              <div id="trackResult" class="track-result"></div>
+            </div>
+          </div>
+
+          <form class="delivery-form-card reveal" id="deliveryRequestForm">
+            <h3><i class="fa-solid fa-clipboard-list"></i> Tezkor yetkazib berish so‘rovi</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Hudud</label>
+                <select id="delRegion" class="select-input">
+                  <option value="25000">Toshkent shahri (25 000 so‘m)</option>
+                  <option value="45000">Viloyatlar / O‘zbekiston bo‘ylab (45 000 so‘m)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Buyurtma vaqti</label>
+                <select id="delTime" class="select-input">
+                  <option value="Bugun 14:00 - 18:00">Bugun 14:00 - 18:00</option>
+                  <option value="Bugun 18:00 - 21:00">Bugun 18:00 - 21:00</option>
+                  <option value="Ertaga 09:00 - 13:00">Ertaga 09:00 - 13:00</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Manzil</label>
+              <input type="text" id="delAddress" class="text-input" placeholder="Tuman, ko‘cha, uy raqami" required />
+            </div>
+            <div class="form-group">
+              <label>Telefon raqam</label>
+              <input type="tel" id="delPhone" class="text-input" placeholder="+998 90 123 45 67" required />
+            </div>
+            <div class="delivery-price-preview">
+              <span>Yetkazib berish narxi:</span>
+              <strong id="delPricePreview">25 000 so‘m</strong>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Buyurtma raqamini olish</button>
+            <div id="delFormMsg" class="form-msg"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT & REVIEWS -->
+    <section id="about" class="section section-alt">
+      <div class="container">
+        <div class="about-grid reveal">
+          <div class="about-text">
+            <span class="eyebrow"><i class="fa-solid fa-award"></i> Biz haqimizda</span>
+            <h2>Nega aynan <span>PET PARADISE?</span></h2>
+            <p>
+              2019-yildan beri biz O‘zbekistondagi minglab oilalarga sog‘lom uy hayvonlari va sifatli mahsulotlarni yetkazib beramiz. Har bir hayvonimiz mehr bilan parvarish qilinadi, muntazam veterinariya ko‘rigidan o‘tadi va yangi egasiga barcha hujjatlar bilan topshiriladi.
+            </p>
+            <div class="features-mini-grid">
+              <div class="feat-mini"><i class="fa-solid fa-stethoscope"></i><span>Veterinar sertifikati</span></div>
+              <div class="feat-mini"><i class="fa-solid fa-medal"></i><span>Original brendlar</span></div>
+              <div class="feat-mini"><i class="fa-solid fa-truck"></i><span>Xavfsiz transport</span></div>
+              <div class="feat-mini"><i class="fa-solid fa-headset"></i><span>Doimiy maslahat</span></div>
+            </div>
+          </div>
+          <div class="reviews-box">
+            <h3>Mijozlar fikrlari</h3>
+            <div class="review-card">
+              <div class="stars">★★★★★</div>
+              <p>"Golden Retriever kuchugimizni oldik. Hamma hujjatlari tayyor, juda sog‘lom va o‘yinqaroq! Yetkazib berish ham a'lo darajada."</p>
+              <strong>— Azizbek Karimov, Toshkent</strong>
+            </div>
+            <div class="review-card">
+              <div class="stars">★★★★★</div>
+              <p>"Yangi yil aksiyasida -30% chegirma bilan Royal Canin va mushuk uychasini xarid qildim. Sayt juda qulay va chiroyli!"</p>
+              <strong>— Malika Toshmatova, Samarqand</strong>
+            </div>
+            <div class="review-card">
+              <div class="stars">★★★★★</div>
+              <p>"Akvarium va Tetra filtrlarini bir kunda Andijonga yetkazib berishdi. Xizmat sifati premium darajada."</p>
+              <strong>— Sardorbek Rahimov, Andijon</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div>
+            <span class="eyebrow"><i class="fa-solid fa-phone"></i> Aloqa</span>
+            <h2>Savolingiz bormi? Biz bilan bog‘laning!</h2>
+            <p class="muted">Har kuni 09:00 dan 21:00 gacha xizmatingizdamiz.</p>
+            <div class="contact-items">
+              <p><i class="fa-solid fa-location-dot"></i> Toshkent sh., Yunusobod tumani, Amir Temur shoh ko‘chasi 108</p>
+              <p><i class="fa-solid fa-phone"></i> +998 71 200 77 88</p>
+              <p><i class="fa-solid fa-envelope"></i> info@petparadise.uz</p>
+            </div>
+          </div>
+          <div class="social-cta">
+            <a href="https://t.me" target="_blank" rel="noopener" class="social-pill"><i class="fa-brands fa-telegram"></i> Telegram</a>
+            <a href="https://instagram.com" target="_blank" rel="noopener" class="social-pill"><i class="fa-brands fa-instagram"></i> Instagram</a>
+            <a href="https://youtube.com" target="_blank" rel="noopener" class="social-pill"><i class="fa-brands fa-youtube"></i> YouTube</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <a href="#home" class="logo footer-logo">
+          <span class="logo-icon"><i class="fa-solid fa-paw"></i></span>
+          <div class="logo-text">
+            <span class="logo-title">PET PARADISE</span>
+            <span class="logo-sub">PREMIUM PET BOUTIQUE</span>
+          </div>
+        </a>
+        <p>Uy hayvonlari va ular uchun sifatli mahsulotlarning ishonchli online do‘koni. Hayvonlar farovonligi — bizning asosiy qadriyatimiz.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Kategoriyalar</h4>
+        <ul>
+          <li><a href="#pets">Itlar va Mushuklar</a></li>
+          <li><a href="#pets">To‘tiqush va Kanareykalar</a></li>
+          <li><a href="#pets">Akvarium baliqlari</a></li>
+          <li><a href="#products">Yem va Vitaminlar</a></li>
+          <li><a href="#products">Aksessuar va Uychalar</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Ma'lumotlar</h4>
+        <ul>
+          <li><a href="#delivery">Yetkazib berish shartlari</a></li>
+          <li><a href="#promotions">Yangi yil -30% aksiyasi</a></li>
+          <li><a href="#about">Hayvonlarni himoya qilish</a></li>
+          <li><a href="#contact">Maxfiylik siyosati</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>To‘lov turlari (Demo)</h4>
+        <div class="payment-badges">
+          <span><i class="fa-solid fa-money-bill-wave"></i> Naqd</span>
+          <span>Click</span>
+          <span>Payme</span>
+          <span><i class="fa-regular fa-credit-card"></i> Humo / Uzcard</span>
+        </div>
+        <p class="footer-note">Eslatma: Sayt frontend + LocalStorage rejimida ishlaydi. Haqiqiy to‘lov va autentifikatsiya uchun backend (masalan, Firebase) ulanadi.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>© 2026–2027 PET PARADISE. Barcha huquqlar himoyalangan.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CART DRAWER -->
+  <div id="cartDrawer" class="side-drawer">
+    <div class="drawer-header">
+      <h3><i class="fa-solid fa-bag-shopping"></i> Savatcha</h3>
+      <button class="icon-btn" id="closeCartBtn"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div id="cartItems" class="drawer-body"></div>
+    <div class="drawer-footer">
+      <div class="summary-row"><span>Asl summa:</span><span id="cartSubtotal">0 so‘m</span></div>
+      <div class="summary-row discount-row"><span>Yangi yil chegirmasi (-30%):</span><span id="cartDiscount">0 so‘m</span></div>
+      <div class="summary-row total-row"><span>Jami to‘lov:</span><strong id="cartTotal">0 so‘m</strong></div>
+      <button class="btn btn-primary btn-block" id="openCheckoutBtn">Buyurtma berish</button>
+    </div>
+  </div>
+
+  <!-- WISHLIST DRAWER -->
+  <div id="wishlistDrawer" class="side-drawer">
+    <div class="drawer-header">
+      <h3><i class="fa-solid fa-heart"></i> Sevimlilar</h3>
+      <button class="icon-btn" id="closeWishlistBtn"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div id="wishlistItems" class="drawer-body"></div>
+  </div>
+
+  <!-- BACKDROP -->
+  <div id="backdrop" class="backdrop"></div>
+
+  <!-- DETAIL MODAL -->
+  <div id="detailModal" class="modal">
+    <div class="modal-content modal-lg">
+      <button class="modal-close" data-close="detailModal"><i class="fa-solid fa-xmark"></i></button>
+      <div id="detailModalBody"></div>
+    </div>
+  </div>
+
+  <!-- AUTH MODAL -->
+  <div id="authModal" class="modal">
+    <div class="modal-content">
+      <button class="modal-close" data-close="authModal"><i class="fa-solid fa-xmark"></i></button>
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-auth-tab="login">Kirish</button>
+        <button class="auth-tab" data-auth-tab="register">Ro‘yxatdan o‘tish</button>
+      </div>
+      <form id="loginForm" class="auth-form">
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="loginEmail" class="text-input" placeholder="misol@gmail.com" required />
+        </div>
+        <div class="form-group">
+          <label>Parol</label>
+          <input type="password" id="loginPass" class="text-input" placeholder="••••••" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Kirish</button>
+        <p class="demo-note">Demo rejim: LocalStorage ishlatiladi. Haqiqiy autentifikatsiya uchun backend kerak.</p>
+      </form>
+      <form id="registerForm" class="auth-form hidden">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Ism</label>
+            <input type="text" id="regFirst" class="text-input" required />
+          </div>
+          <div class="form-group">
+            <label>Familiya</label>
+            <input type="text" id="regLast" class="text-input" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Telefon raqam</label>
+          <input type="tel" id="regPhone" class="text-input" placeholder="+998 90 123 45 67" required />
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="regEmail" class="text-input" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Parol</label>
+            <input type="password" id="regPass" class="text-input" minlength="6" required />
+          </div>
+          <div class="form-group">
+            <label>Parolni tasdiqlash</label>
+            <input type="password" id="regPass2" class="text-input" minlength="6" required />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Ro‘yxatdan o‘tish</button>
+      </form>
+      <div id="authMsg" class="form-msg"></div>
+    </div>
+  </div>
+
+  <!-- CHECKOUT MODAL (DEMO PAYMENT) -->
+  <div id="checkoutModal" class="modal">
+    <div class="modal-content">
+      <button class="modal-close" data-close="checkoutModal"><i class="fa-solid fa-xmark"></i></button>
+      <h3><i class="fa-solid fa-credit-card"></i> Buyurtmani rasmiylashtirish (Demo)</h3>
+      <form id="checkoutForm">
+        <div class="form-group">
+          <label>To‘liq ism</label>
+          <input type="text" id="chkName" class="text-input" required />
+        </div>
+        <div class="form-group">
+          <label>Telefon</label>
+          <input type="tel" id="chkPhone" class="text-input" placeholder="+998 90 123 45 67" required />
+        </div>
+        <div class="form-group">
+          <label>Yetkazib berish manzili</label>
+          <input type="text" id="chkAddress" class="text-input" required />
+        </div>
+        <div class="form-group">
+          <label>To‘lov usuli</label>
+          <div class="payment-options">
+            <label><input type="radio" name="payMethod" value="Naqd pul" checked /> Naqd pul</label>
+            <label><input type="radio" name="payMethod" value="Click" /> Click</label>
+            <label><input type="radio" name="payMethod" value="Payme" /> Payme</label>
+            <label><input type="radio" name="payMethod" value="Bank kartasi" /> Bank kartasi</label>
+          </div>
+        </div>
+        <div class="demo-warning">
+          <i class="fa-solid fa-circle-info"></i> Bu demo to'lov interfeysi. Haqiqiy pul yechilmaydi va buyurtma LocalStorage'da saqlanadi.
+        </div>
+        <button type="submit" class="btn btn-gold btn-block">Buyurtmani tasdiqlash</button>
+      </form>
+      <div id="checkoutMsg" class="form-msg"></div>
+    </div>
+  </div>
+
+  <!-- ADMIN PANEL MODAL (DEMO) -->
+  <div id="adminModal" class="modal">
+    <div class="modal-content modal-xl">
+      <button class="modal-close" data-close="adminModal"><i class="fa-solid fa-xmark"></i></button>
+      <div class="admin-header">
+        <div>
+          <h3><i class="fa-solid fa-shield-halved"></i> PET PARADISE — Admin Dashboard (Demo)</h3>
+          <small class="muted">Haqiqiy xavfsizlik uchun server tomonda autentifikatsiya talab qilinadi.</small>
+        </div>
+        <div class="admin-discount-control">
+          <label>Aksiya chegirmasi (%):</label>
+          <input type="number" id="adminDiscountInput" min="0" max="70" value="30" />
+          <button class="btn btn-sm btn-primary" id="applyGlobalDiscountBtn">Qo‘llash</button>
+        </div>
+      </div>
+
+      <div class="admin-stats-grid" id="adminStatsGrid"></div>
+
+      <div class="admin-tabs">
+        <button class="admin-tab active" data-admin-tab="orders">Buyurtmalar</button>
+        <button class="admin-tab" data-admin-tab="inventory">Mahsulotlar / Ombor</button>
+        <button class="admin-tab" data-admin-tab="add">Yangi mahsulot qo‘shish</button>
+        <button class="admin-tab" data-admin-tab="customers">Mijozlar</button>
+      </div>
+
+      <div id="adminTabContent" class="admin-tab-content"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
